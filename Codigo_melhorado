@@ -1,0 +1,115 @@
+import React, { useState } from "react";
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Alert } from "react-native";
+
+export default function App() {
+  const [texto, setTexto] = useState("");
+
+  const salvar = () => {
+    if (texto.trim() === "") {
+      Alert.alert("Ops!", "Digite algo antes de salvar!");
+    } else {
+      Alert.alert("Sucesso!", `Você salvou: ${texto}`);
+    }
+  };
+
+  const limpar = () => {
+    setTexto("");
+    Alert.alert("Limpo!", "O campo foi apagado.");
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.header}>✨ Meu Primeiro App ✨</Text>
+
+      <Text style={styles.title}>Adrian Gostoso</Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Digite algo..."
+        placeholderTextColor="#555"
+        value={texto}
+        onChangeText={setTexto}
+      />
+
+      <View style={styles.buttonRow}>
+        <TouchableOpacity style={styles.buttonSave} onPress={salvar}>
+          <Text style={styles.buttonText}>Salvar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.buttonClear} onPress={limpar}>
+          <Text style={styles.buttonText}>Limpar</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#121212",
+    padding: 20,
+  },
+
+  header: {
+    fontSize: 20,
+    color: "#fff",
+    marginBottom: 30,
+    fontWeight: "600",
+  },
+
+  title: {
+    fontSize: 32,
+    fontWeight: "bold",
+    color: "#27F5F2",
+    marginBottom: 20,
+    textShadowColor: "#0ff",
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 5,
+  },
+
+  input: {
+    backgroundColor: "#C7C7C7",
+    textAlign: "center",
+    width: "80%",
+    marginVertical: 15,
+    padding: 12,
+    borderRadius: 8,
+    color: "#821731",
+    fontSize: 16,
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.5,
+  },
+
+  buttonRow: {
+    flexDirection: "row",
+    gap: 15,
+    marginTop: 10,
+  },
+
+  buttonSave: {
+    backgroundColor: "#27F5F2",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+  },
+
+  buttonClear: {
+    backgroundColor: "#F2275A",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+  },
+
+  buttonText: {
+    color: "#000",
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+});
